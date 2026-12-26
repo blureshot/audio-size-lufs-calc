@@ -66,5 +66,8 @@ tr.st-loud .status { color: #b42318; font-weight: 600; }
 }
 @media (max-width: 520px) {
   #lufsRows td:nth-child(3), #lufsTable th:nth-child(3) { display: none; }
-  .data td.status { white-space: normal; min-width: 7em; }
+  #lufsTable tr { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr)); }
+  #lufsTable th:nth-child(6) { display: none; }
+  #lufsTable td.status { grid-column: 1 / -1; white-space: normal; padding-top: 0; }
+  #lufsTable td:not(.status) { border-bottom: 0; }
 }
