@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio file size and LUFS calculator: WAV, AIFF, FLAC, MP3, AAC</title>
+<meta name="description" content="Work out the size of a WAV, AIFF, FLAC, MP3 or AAC file from duration, sample rate, bit depth and channels, and check loudness headroom for YouTube, Spotify, Apple Podcasts, TikTok and EBU R128. Runs in the browser, MIT license.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Audio file size and LUFS calculator</h1>
+    <p class="lead">Two small tools for editors, podcasters and sound designers. The first works out how big a recording or export will be in WAV, AIFF, FLAC, MP3 and AAC. The second shows how far a mix is from the loudness targets of common platforms. Everything runs in your browser; no audio is uploaded.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" aria-labelledby="sizeTitle">
+    <h2 id="sizeTitle">File size</h2>
+    <form id="sizeForm" class="grid" novalidate>
+      <label>Duration
+        <input id="duration" type="text" inputmode="text" value="3:30" autocomplete="off" aria-describedby="durationHint">
+        <small id="durationHint" class="hint">Seconds, mm:ss, hh:mm:ss or 1h 5m</small>
+      </label>
+      <label>Sample rate
+        <select id="sampleRate">
+          <option value="44100">44.1 kHz</option>
+          <option value="48000" selected>48 kHz</option>
+          <option value="96000">96 kHz</option>
+        </select>
+      </label>
+      <label>Bit depth (WAV, AIFF, FLAC)
+        <select id="bitDepth">
+          <option value="16">16-bit</option>
+          <option value="24" selected>24-bit</option>
+          <option value="32">32-bit</option>
+        </select>
+      </label>
+      <label>Channels
+        <select id="channels">
+          <option value="1">Mono</option>
+          <option value="2" selected>Stereo</option>
+          <option value="6">5.1 (6 channels)</option>
+        </select>
+      </label>
+    </form>
+    <p id="sizeError" class="error" role="alert" hidden></p>
+    <p class="summary" id="sizeSummary" aria-live="polite"></p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Format</th><th class="num">Size</th><th class="num">MiB</th><th class="num">Data rate</th></tr></thead>
+        <tbody id="sizeRows"></tbody>
+      </table>
+    </div>
+    <p class="fine">WAV and AIFF sizes are the audio data plus a minimal header (44 and 54 bytes). Metadata chunks, cover art and markers add a little more. FLAC is shown as a range of 50 to 70 percent of the PCM size because the real ratio depends on the material. MP3 and AAC at a constant bitrate do not depend on the sample rate or channel count. Sizes use 1 MB = 1,000,000 bytes; the MiB column uses 1,048,576 bytes.</p>
+
+    <h3>How long fits</h3>
+    <form id="fitForm" class="grid two" novalidate>
+      <label>Size limit (MB)
+        <input id="limit" type="number" min="0.1" step="0.1" value="100">
+      </label>
+      <label>Format
+        <select id="fitFormat"></select>
+      </label>
+    </form>
+    <p class="summary" id="fitResult" aria-live="polite"></p>
+  </section>
+
+  <section class="card" aria-labelledby="lufsTitle">
+    <h2 id="lufsTitle">Loudness headroom</h2>
+    <p>Enter the integrated loudness and true peak of your mix, as reported by a loudness meter or by <code>ffmpeg -af loudnorm=print_format=summary</code>.</p>
+    <form id="lufsForm" class="grid two" novalidate>
+      <label>Integrated loudness (LUFS)
+        <input id="lufs" type="number" step="0.1" value="-10.5">
+      </label>
+      <label>True peak (dBTP)
+        <input id="tp" type="number" step="0.1" value="-0.4">
+      </label>
+    </form>
+    <p id="lufsError" class="error" role="alert" hidden></p>
+    <div class="table-wrap">
+      <table class="data" id="lufsTable">
+        <thead><tr><th>Platform</th><th class="num">Target</th><th class="num">Max peak</th><th class="num">Gain</th><th class="num">Peak after</th><th>Result</th></tr></thead>
+        <tbody id="lufsRows"></tbody>
+      </table>
+    </div>
+    <p class="fine">Gain is the change needed to land on the target. Peak after is the true peak once that gain is applied. When it goes above the platform ceiling, the result shows how many dB a true peak limiter has to take off.</p>
+
+    <h3>Targets and sources</h3>
+    <ul class="notes" id="targetNotes"></ul>
+  </section>
+
+  <section class="card plain">
+    <h2>Need sounds for the project?</h2>
+    <p><a href="https://wavstock.com/?utm_source=github&amp;utm_campaign=audio-size-lufs-calc">WavStock</a> has a free library of sound effects, loops and music and an AI generator for sound effects and loops that exports MP3 and WAV. This calculator is separate and works without an account.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><a href="https://github.com/blureshot/audio-size-lufs-calc">Source on GitHub</a> · MIT license</div>
+</footer>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
