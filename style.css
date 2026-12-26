@@ -70,4 +70,7 @@ tr.st-loud .status { color: #b42318; font-weight: 600; }
   #lufsTable th:nth-child(6) { display: none; }
   #lufsTable td.status { grid-column: 1 / -1; white-space: normal; padding-top: 0; }
   #lufsTable td:not(.status) { border-bottom: 0; }
+  #lufsTable th { white-space: normal; }
+  #lufsTable td, #lufsTable th { font-size: 13px; padding-left: 4px; padding-right: 4px; }
+  #lufsTable td.num { white-space: normal; }
 }
