@@ -1,5 +1,7 @@
 # Audio file size and LUFS calculator
 
+[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/blureshot/audio-size-lufs-calc)
+
 A static page with two calculators for video editors, podcasters and sound designers:
 
 1. **File size**: how big a recording or export will be as WAV, AIFF, FLAC, MP3 or AAC, from
