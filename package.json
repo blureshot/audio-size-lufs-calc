@@ -1,9 +1,16 @@
 {
   "name": "audio-size-lufs-calc",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Audio file size calculator (WAV, AIFF, FLAC, MP3, AAC) and LUFS / true peak headroom check for streaming and broadcast targets",
   "license": "MIT",
+  "bin": {
+    "audio-calc": "bin/audio-calc.js"
+  },
+  "main": "calc.js",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "test": "node --test test/*.test.js"
   }

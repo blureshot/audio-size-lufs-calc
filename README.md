@@ -65,6 +65,36 @@ A.secondsForBytes(100e6, 320000);      // 2500
 A.headroom(-9.5, -0.3, A.TARGETS[1]);  // { gain: -4.5, peakAfter: -4.8, status: "loud", ... }
 ```
 
+## Command line
+
+Node 18 or newer, no dependencies. Install with Homebrew:
+
+```sh
+brew install blureshot/tap/audio-size-lufs-calc
+audio-calc size 3:30 --rate 48000 --bits 24
+audio-calc fit 100 --kbps 320
+audio-calc loudness -9.5 -0.3
+```
+
+Or run it from a clone:
+
+```sh
+git clone https://github.com/blureshot/audio-size-lufs-calc
+cd audio-size-lufs-calc
+node bin/audio-calc.js --help
+```
+
+`audio-calc --help` lists every option.
+
+## Docker
+
+Public image (`node:20-alpine`, runs as a non-root user):
+
+```sh
+docker run --rm ghcr.io/blureshot/audio-size-lufs-calc size 3:30 --rate 48000 --bits 24
+docker run --rm ghcr.io/blureshot/audio-size-lufs-calc loudness -9.5 -0.3
+```
+
 ## Tests
 
 ```
