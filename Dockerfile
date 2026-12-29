@@ -8,4 +8,3 @@ COPY calc.js ./
 COPY bin ./bin
 USER node
 ENTRYPOINT ["node", "/app/bin/audio-calc.js"]
-CMD ["--help"]

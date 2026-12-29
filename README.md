@@ -93,6 +93,7 @@ Public image (`node:20-alpine`, runs as a non-root user):
 ```sh
 docker run --rm ghcr.io/blureshot/audio-size-lufs-calc size 3:30 --rate 48000 --bits 24
 docker run --rm ghcr.io/blureshot/audio-size-lufs-calc loudness -9.5 -0.3
+docker run --rm -i ghcr.io/blureshot/audio-size-lufs-calc < jobs.txt   # one command per line, e.g. "size 3:00 --bits 24"
 ```
 
 ## Tests

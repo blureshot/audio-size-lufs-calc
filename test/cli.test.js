@@ -30,3 +30,19 @@ test("bad input exits 2", () => {
   assert.equal(run("loudness", "5", "0").status, 2);
   assert.equal(run("nope").status, 2);
 });
+
+const runIn = (input) => require("node:child_process").spawnSync(process.execPath, [BIN], { encoding: "utf8", input });
+
+test("batch: each stdin line is one set of arguments", () => {
+  const r = runIn("size 60\nloudness -9.5 -0.3\n");
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /== size 60\n/);
+  assert.match(r.stdout, /WAV 16-bit PCM/);
+  assert.match(r.stdout, /YouTube\s+-14/);
+});
+
+test("batch: empty stdin prints usage with exit 2", () => {
+  const e = runIn("");
+  assert.equal(e.status, 2);
+  assert.match(e.stdout, /Usage:/);
+});

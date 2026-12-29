@@ -11,9 +11,27 @@ Usage:
       how much audio fits in a size (1 MB = 1,000,000 bytes)
   audio-calc loudness <integrated LUFS> <true peak dBTP> [--json]
       gain to each streaming and broadcast target, peak after gain, limiting needed
+  printf "size 3:00\\nloudness -9.5 -0.3\\n" | audio-calc
+      batch: each stdin line is one set of arguments
 
 Defaults: 44100 Hz, 16-bit, 2 channels.`;
 
+// Batch mode: no arguments and piped stdin, each non-empty line is one set of arguments.
+if (!process.argv.slice(2).length && !process.stdin.isTTY) {
+  let input = '';
+  try { input = require('fs').readFileSync(0, 'utf8'); } catch (e) { input = ''; }
+  const lines = input.split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+  if (lines.length) {
+    const { spawnSync } = require('child_process');
+    let code = 0;
+    lines.forEach((l, i) => {
+      if (lines.length > 1) console.log(`${i ? '\n' : ''}== ${l}`);
+      const r = spawnSync(process.execPath, [__filename, ...l.split(/\s+/)], { stdio: ['ignore', 'inherit', 'inherit'] });
+      code = Math.max(code, r.status === null ? 1 : r.status);
+    });
+    process.exit(code);
+  }
+}
 const fail = (m) => { console.error(m); process.exit(2); };
 const args = process.argv.slice(2);
 if (!args.length || args.includes('--help') || args.includes('-h')) { console.log(USAGE); process.exit(args.length ? 0 : 2); }
